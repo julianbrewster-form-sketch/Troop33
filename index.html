@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-viewer-font="anthropic" style="color-scheme: light;"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Troop 33 – Montecito Scouts</title>
+<meta name="claude:search" content="Website for a Scout troop. Shows the troop's weekly meeting time and place, upcoming campouts and events, what Scouts do, and how families can join or contact the troop. Styled like a stitched merit badge patch in forest green and khaki.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5ef; --surface:#ffffff; --ink:#17211b; --muted:#4d5a51;
+  --forest:#1d3b2a; --moss:#4f7a4a; --khaki:#d6c8a0; --red:#b23a2e; --line:#cfd6c8;
+  --on-forest:#f3f5ef;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#101a14; --surface:#18271e; --ink:#e9eee6; --muted:#a6b4a9; --forest:#0b1510;
+    --moss:#7fb077; --khaki:#d6c8a0; --red:#e0685a; --line:#2c4034; --on-forest:#e9eee6; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101a14; --surface:#18271e; --ink:#e9eee6; --muted:#a6b4a9; --forest:#0b1510;
+  --moss:#7fb077; --khaki:#d6c8a0; --red:#e0685a; --line:#2c4034; --on-forest:#e9eee6; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+a{color:var(--moss)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+nav{background:var(--forest);color:var(--on-forest)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:.8rem;padding-bottom:.8rem}
+nav b{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;font-size:1.15rem}
+nav ul{display:flex;gap:1.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{color:var(--on-forest);text-decoration:none;font-weight:600}
+nav a:hover{text-decoration:underline}
+.hero{background:var(--forest);color:var(--on-forest);padding:3rem 0 4rem}
+.hero .wrap{display:grid;grid-template-columns:1fr auto;gap:2.5rem;align-items:center}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem)}
+.hero p{max-width:34rem;font-size:1.2rem;margin:1rem 0 1.5rem}
+.btn{display:inline-block;background:var(--khaki);color:#1d3b2a;font-weight:700;text-decoration:none;padding:.75rem 1.4rem;border-radius:.4rem}
+.btn:hover{background:#e6dab5}
+.patch{width:15rem;height:15rem;border-radius:50%;background:var(--moss);color:#fff;display:grid;place-content:center;text-align:center;border:.5rem solid var(--khaki);outline:3px dashed var(--khaki);outline-offset:-1.1rem;transform:rotate(-6deg)}
+.patch span{font-size:.95rem;font-weight:700;letter-spacing:.04em}
+.patch strong{font:400 4rem/1 "Alfa Slab One",Georgia,serif;display:block}
+section{padding:3.5rem 0}
+section h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:1.25rem}
+.lead{max-width:40rem}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.5rem;margin-top:1.5rem}
+.acts div{border-left:4px solid var(--moss);padding-left:1rem}
+.acts h3{font-size:1.15rem;margin-bottom:.35rem}
+.acts p{margin:0;color:var(--muted)}
+.band{background:var(--surface);border-block:1px solid var(--line)}
+.events{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.events li{display:grid;grid-template-columns:5rem 1fr;gap:1.25rem;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:.5rem;padding:1rem}
+.date{background:var(--forest);color:var(--on-forest);text-align:center;border-radius:.4rem;padding:.5rem 0;font-weight:700;line-height:1.1}
+.date b{display:block;font:400 1.7rem "Alfa Slab One",Georgia,serif}
+.events h3{font-size:1.15rem}
+.events p{margin:.2rem 0 0;color:var(--muted)}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:2rem}
+.info h3{font-size:1.2rem;margin-bottom:.5rem}
+.info p{margin:.25rem 0}
+.law{background:var(--forest);color:var(--on-forest);text-align:center;padding:2.5rem 0}
+.law p{font:400 1.2rem/1.5 "Alfa Slab One",Georgia,serif;margin:0 auto;max-width:40rem}
+footer{padding:1.5rem 0;text-align:center;color:var(--muted);font-size:.95rem}
+@media (max-width:720px){
+  .hero .wrap{grid-template-columns:1fr}
+  .patch{width:11rem;height:11rem;order:-1;justify-self:start}
+  .patch strong{font-size:3rem}
+  .events li{grid-template-columns:4rem 1fr}
+}
+#editbar{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:20;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;background:var(--forest);color:var(--on-forest);padding:.5rem;border-radius:.6rem;box-shadow:0 2px 12px #0006}
+#editbar button,.x{font:inherit;font-weight:700;border:0;border-radius:.4rem;padding:.5rem 1rem;background:var(--khaki);color:#1d3b2a;cursor:pointer}
+.x{grid-column:1/-1;justify-self:end;background:var(--red);color:#fff;padding:.35rem .8rem}
+[contenteditable=true]{outline:1px dashed var(--khaki);outline-offset:3px;cursor:text}
+</style>
+<style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style></head>
+<body>
+<nav><div class="wrap">
+  <b>Troop 33</b>
+  <ul><li><a href="#about">About</a></li><li><a href="#events">Events</a></li><li><a href="#meetings">Meetings</a></li><li><a href="#join">Join</a></li></ul>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>Camp more. Lead more. Grow up outdoors.</h1>
+    <p>Troop 33 is a Scout troop for youth in Montecito. We hike, camp, build skills, and run our own program.</p>
+    <a class="btn" href="#join">Visit a meeting</a>
+  </div>
+  <div class="patch" role="img" aria-label="Troop 33 patch"><span>TROOP</span><strong>33</strong><span>MONTECITO</span></div>
+</div></header>
+
+<section id="about"><div class="wrap">
+  <h2>What our Scouts do</h2>
+  <p class="lead">Scouts plan their own adventures with help from adult leaders. Along the way they earn ranks and merit badges, learn first aid and cooking, and take turns leading the troop.</p>
+  <div class="acts">
+    <div><h3>Camping and hiking</h3><p>We try to have a camp out once a month with the whole troop</p></div>
+    <div><h3>Skills and badges</h3><p>At troop 33 we make sure all scouts learn the way of scouts and we make sure that every scout that leaves , leaves a Boy Scout for life</p></div>
+    <div><h3>Leadership</h3><p>Older Scouts run meetings and teach younger Scouts.</p></div>
+    <div><h3>Service</h3><p>Community projects, including Eagle Scout service projects.</p></div>
+  </div>
+</div></section>
+
+<section id="events" class="band"><div class="wrap">
+  <h2><br></h2>
+  <ul class="events">
+    
+    
+    
+  </ul>
+</div></section>
+
+<section id="meetings"><div class="wrap">
+  <h2>Meetings</h2>
+  <div class="info">
+    <div><h3>When</h3><p>&nbsp;Every Sunday &nbsp;4:00 - 5:00 PM&nbsp;</p><p><br></p></div>
+    <div><h3>Where</h3><p>At the old ranger station</p><p>Manning Park, Montecito, CA</p></div>
+    <div><h3>What to wear</h3><p>If you are already a scout transferring to our troop just wear normal clothes and we will give you a troop 33 shirt</p></div>
+  </div>
+</div></section>
+
+<section id="join" class="band"><div class="wrap">
+  <h2>Join the troop</h2>
+  <p class="lead">New Scouts and families are always welcome. Come to any meeting to meet the leaders and try it out. No sign-up needed.</p>
+  <div class="info" style="margin-top:1.5rem">
+    <div><h3>Scoutmaster</h3><p>Nathan Camp</p><p>808 450-2785</p></div>
+    <div><h3>Assistant scout master&nbsp;</h3><p>Telford</p><p><br></p></div>
+  </div>
+</div></section>
+
+<div class="law"><div class="wrap"><p>Be prepared. Leave it better than you found it.</p></div></div>
+<footer><div class="wrap">Troop 33 · Montecito · Chartered by [Your Organization]</div></footer>
+<script>
+(async()=>{
+try{
+const user=await claude.use("user"),art=await claude.use("artifact");
+if(!user||!art||!(await user.canEdit()))return;
+const SEL='nav b,nav a,.hero h1,.hero p,.hero .btn,.patch span,.patch strong,section h2,section h3,section p,section a,.date,.law p,footer .wrap';
+let on=false;
+const bar=document.createElement('div');bar.id='editbar';
+const status=document.createElement('span');
+const mk=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;return b};
+const addX=li=>{if(li.querySelector('.x'))return;const b=mk('Remove event',()=>li.remove());b.className='x';li.appendChild(b)};
+function view(){bar.replaceChildren(...(on?[mk('Add event',addEvent),mk('Cancel',()=>location.reload()),mk('Save',save),status]:[mk('Edit page',start)]))}
+function start(){on=true;document.querySelectorAll(SEL).forEach(n=>n.setAttribute('contenteditable','true'));document.querySelectorAll('.events li').forEach(addX);view()}
+function addEvent(){const ul=document.querySelector('.events');const li=ul.lastElementChild.cloneNode(true);ul.appendChild(li);addX(li)}
+function snapshot(){
+const c=document.documentElement.cloneNode(true);
+c.querySelectorAll('#editbar,.x').forEach(n=>n.remove());
+c.querySelectorAll('[contenteditable]').forEach(n=>n.removeAttribute('contenteditable'));
+c.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.setAttribute('href','mailto:'+a.textContent.trim()));
+c.querySelectorAll('a[href^="tel:"]').forEach(a=>a.setAttribute('href','tel:'+a.textContent.replace(/[^\d+]/g,'')));
+c.removeAttribute('data-theme');
+return '<!DOCTYPE html>\n'+c.outerHTML}
+async function save(){status.textContent='Saving…';try{await art.publish(snapshot());status.textContent='Saved'}catch(e){status.textContent=(e&&e.code==='conflict')?'Someone else just saved. Reload and try again.':'Could not save.'}}
+document.addEventListener('click',e=>{if(on&&e.target.closest('a'))e.preventDefault()},true);
+document.addEventListener('paste',e=>{if(on&&e.target.closest('[contenteditable]')){e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))}});
+view();document.body.appendChild(bar);
+}catch(e){}
+})();
+</script>
+
+
+</body></html>
